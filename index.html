@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de compra</title>
+
+    <style>
+        #caja {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 10px;
+            overflow-y: scroll;
+        }
+    </style>
+</head>
+
+<body>
+    Concepto: <input type="text" id="concepto"><br><br>
+Importe: <input type="number" id="importe" step="0.01"><br><br>
+
+<button onclick="enviar()">Enviar</button>
+<button onclick="resetear()">Reset</button>
+
+<hr>
+
+<div id="caja"></div>
+
+<h1>Total: <span id="total">0</span> €</h1>
+
+<script>
+
+let sumaTotal = 0;
+
+function enviar(){
+
+    let concepto = document.getElementById("concepto").value;
+    let importe = parseFloat(document.getElementById("importe").value);
+
+    if(concepto == "" || isNaN(importe)){
+        alert("Rellena ambos campos correctamente");
+        return;
+    }
+
+    document.getElementById("caja").innerHTML += concepto + "<br>";
+
+    sumaTotal = sumaTotal + importe;
+
+    document.getElementById("total").innerHTML = sumaTotal.toFixed(2);
+
+    document.getElementById("concepto").value = "";
+    document.getElementById("importe").value = "";
+
+}
+
+function resetear(){
+
+    document.getElementById("caja").innerHTML = "";
+    sumaTotal = 0;
+    document.getElementById("total").innerHTML = "0";
+
+}
+
+</script>
+
+</body>
+</html>
